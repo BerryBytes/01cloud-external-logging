@@ -1,0 +1,16 @@
+# Environment files (use .env.sample as a template)
+.env
+.env.*
+!.env.sample
+
+# Build output
+/main
+*.exe
+*.test
+*.out
+cover.out
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
