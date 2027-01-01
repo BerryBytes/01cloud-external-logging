@@ -12,7 +12,6 @@ import (
 	"github.com/berrybytes/01cloud-external-logging/internal/connection"
 	smodel "github.com/berrybytes/01cloud-store/model"
 	"github.com/gorilla/websocket"
-	"github.com/labstack/echo"
 	log "github.com/sirupsen/logrus"
 	apiv1 "k8s.io/api/core/v1"
 )
@@ -126,7 +125,7 @@ func ConvertDataToMap(data interface{}) (map[string]interface{}, error) {
 }
 
 func testConnection() *websocket.Conn {
-	s := httptest.NewServer(http.HandlerFunc(echo.New().ServeHTTP))
+	s := httptest.NewServer(http.NotFoundHandler())
 	defer s.Close()
 	u := "ws" + strings.TrimPrefix(s.URL, "http")
 	ws, _, _ := websocket.DefaultDialer.Dial(u, nil)
